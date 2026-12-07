@@ -3,6 +3,7 @@ import Navbar from './components/Navbar.jsx';
 import ProtectedRoute from './components/ProtectedRoute.jsx';
 import { AuthProvider } from './context/AuthContext.jsx';
 import { SavedEventsProvider } from './context/SavedEventsContext.jsx';
+import AdminPage from './pages/AdminPage.jsx';
 import AuthPage from './pages/AuthPage.jsx';
 import EventDetailPage from './pages/EventDetailPage.jsx';
 import HomePage from './pages/HomePage.jsx';
@@ -30,6 +31,14 @@ export default function App() {
               element={
                 <ProtectedRoute>
                   <MyTripPage />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/admin"
+              element={
+                <ProtectedRoute role="ADMIN">
+                  <AdminPage />
                 </ProtectedRoute>
               }
             />

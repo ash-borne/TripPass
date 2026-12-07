@@ -1,13 +1,8 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import StatusPill from '../components/StatusPill.jsx';
 import { useAuth } from '../context/AuthContext.jsx';
 import { formatDate, formatDateRange, formatKes } from '../utils/format.js';
-
-const STATUS_LABELS = { PENDING: 'Pending', CONFIRMED: 'Confirmed', CANCELLED: 'Cancelled' };
-
-function StatusPill({ status }) {
-  return <span className={`status status-${status.toLowerCase()}`}>{STATUS_LABELS[status]}</span>;
-}
 
 export default function MyTripPage() {
   const { authFetch } = useAuth();

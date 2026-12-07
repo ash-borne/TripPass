@@ -1,5 +1,6 @@
 import { Module } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
+import { AdminModule } from './admin/admin.module';
 import { AppController } from './app.controller';
 import { AuthModule } from './auth/auth.module';
 import { EventsModule } from './events/events.module';
@@ -21,6 +22,7 @@ import { TicketTypesModule } from './ticket-types/ticket-types.module';
     SavedEventsModule,
     StaysModule,
     RentalsModule,
+    AdminModule,
   ],
   controllers: [AppController],
 })

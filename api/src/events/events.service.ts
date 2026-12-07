@@ -109,7 +109,7 @@ export class EventsService {
     } catch (error) {
       if (isPrismaError(error, FOREIGN_KEY_VIOLATION)) {
         throw new ConflictException(
-          'Events with ticket orders cannot be deleted',
+          'Events with orders or bookings cannot be deleted',
         );
       }
       throw error;

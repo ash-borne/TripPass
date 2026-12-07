@@ -44,6 +44,11 @@ export default function Navbar() {
               <NavLink to="/my-trip" onClick={close}>
                 My trip
               </NavLink>
+              {user.role === 'ADMIN' && (
+                <NavLink to="/admin" onClick={close}>
+                  Admin
+                </NavLink>
+              )}
               <span className="nav-user">Hi, {user.name.split(' ')[0]}</span>
               <button type="button" className="button-ghost" onClick={handleLogout}>
                 Log out
