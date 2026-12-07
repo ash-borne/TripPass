@@ -10,7 +10,16 @@ See [docs/PLAN.md](docs/PLAN.md) for scope and the data model.
 **Live demo:** https://trippass-eight.vercel.app (API: https://trippass-api.onrender.com, free plan, so the
 first request after a quiet spell can take about a minute) · how it is hosted: [DEPLOYMENT.md](DEPLOYMENT.md) · who did what and AI use: [CONTRIBUTIONS.md](CONTRIBUTIONS.md)
 
-> Status: work in progress. Done so far: auth, event catalog and search, ticket booking (stock limits, cancel, My tickets), saved events (synced to the account, guest list merged on login), ranked stay recommendations and room booking (advanced feature), car rentals (optional driver, 10% off 7+ days, no double booking), My trip, and an admin page (summary numbers, approve or cancel stays and cars, all ticket orders, create/edit/delete events and their ticket types).
+## Features
+
+- Register and log in (JWT), with customer and admin roles
+- Event catalog with search by text, city, category and dates
+- Ticket booking with stock limits (the last ticket can't be sold twice), and cancelling
+- Saved events, kept on the account; a guest's list is merged in on login
+- **Ranked stay recommendations** (advanced feature): places near the venue with a free room, scored 60% distance (haversine) and 40% price, then room booking
+- Car rentals: optional driver, 10% off for 7+ days, no double booking
+- **My trip**: ticket, stay and car on one page
+- Admin page: summary numbers, approve or cancel stays and cars, all ticket orders, create/edit/delete events and ticket types
 
 ## Screenshots
 
@@ -52,6 +61,9 @@ Seeded accounts: `admin@trippass.test` and `customer@trippass.test`, using the
 password set in `SEED_USER_PASSWORD`.
 
 ## Tests
+
+69 unit tests (Prisma mocked) cover pricing, stay ranking, trip date rules and double-booking checks.
+27 e2e tests cover login, roles (401/403), sold-out tickets and overlapping stay and car bookings.
 
 ```bash
 cd api
