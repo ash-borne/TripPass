@@ -26,9 +26,10 @@ model User {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  ticketOrders TicketOrder[]
-  savedEvents  SavedEvent[]
-  stayBookings StayBooking[]
+  ticketOrders   TicketOrder[]
+  savedEvents    SavedEvent[]
+  stayBookings   StayBooking[]
+  rentalBookings RentalBooking[]
 }
 
 enum EventCategory {
@@ -55,10 +56,11 @@ model Event {
   createdAt   DateTime      @default(now())
   updatedAt   DateTime      @updatedAt
 
-  ticketTypes  TicketType[]
-  ticketOrders TicketOrder[]
-  savedBy      SavedEvent[]
-  stayBookings StayBooking[]
+  ticketTypes    TicketType[]
+  ticketOrders   TicketOrder[]
+  savedBy        SavedEvent[]
+  stayBookings   StayBooking[]
+  rentalBookings RentalBooking[]
 
   @@index([city])
   @@index([startDate])
@@ -208,6 +210,62 @@ model StayBooking {
 
   // Speeds up the clash check: bookings for one room by date
   @@index([roomId, checkIn])
+  @@index([userId])
+  @@index([status])
+}
+
+// ---------- Car rental ----------
+
+enum VehicleCategory {
+  ECONOMY
+  SEDAN
+  SUV
+  VAN
+}
+
+model Vehicle {
+  id                Int             @id @default(autoincrement())
+  name              String
+  category          VehicleCategory
+  seats             Int
+  automatic         Boolean         @default(true)
+  // City where the car is picked up
+  city              String
+  // Whole KES per day
+  pricePerDay       Int
+  // Extra per day for a driver; null when the car is self-drive only
+  driverPricePerDay Int?
+  imageUrl          String?
+  createdAt         DateTime        @default(now())
+
+  rentalBookings RentalBooking[]
+
+  @@index([city])
+}
+
+model RentalBooking {
+  id         Int           @id @default(autoincrement())
+  // Dates only (midnight UTC): pick up on startDate, return on endDate
+  startDate  DateTime
+  endDate    DateTime
+  days       Int
+  withDriver Boolean       @default(false)
+  total      Int
+  status     BookingStatus @default(PENDING)
+  createdAt  DateTime      @default(now())
+  updatedAt  DateTime      @updatedAt
+
+  userId Int
+  user   User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  vehicleId Int
+  vehicle   Vehicle @relation(fields: [vehicleId], references: [id], onDelete: Restrict)
+
+  eventId Int
+  event   Event @relation(fields: [eventId], references: [id], onDelete: Restrict)
+
+  // Speeds up the clash check: bookings for one car by date
+  @@index([vehicleId, startDate])
   @@index([userId])
   @@index([status])
 }

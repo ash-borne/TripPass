@@ -76,49 +76,54 @@ export default function EventDetailPage() {
           <p>{event.description}</p>
         </section>
         <div className="side-column">
-        <aside className="card facts">
-          <dl>
-            <dt>When</dt>
-            <dd>{formatDateRange(event.startDate, event.endDate)}</dd>
-            <dt>Where</dt>
-            <dd>
-              {event.venue}, {event.city}
-            </dd>
-          </dl>
-          <Link to={`/events/${event.id}/stays`} className="button full-width">
-            🏨 Where to stay
-          </Link>
-          <a href={mapUrl} target="_blank" rel="noreferrer" className="map-link">
-            View venue on map ↗
-          </a>
-        </aside>
-        <aside className="card tickets-card">
-          <h2>Tickets</h2>
-          {bought && bought.eventId === event.id ? (
-            <div className="success" role="status">
-              <strong>You're going! 🎉</strong>
-              <p>
-                {bought.quantity} × {bought.ticketType.name} · {formatKes(bought.total)}
-              </p>
-              <p className="small">Next, find a place to stay near the venue for these dates.</p>
-              <div className="actions">
-                <Link to={`/events/${event.id}/stays`} className="button">
-                  Find a place to stay →
-                </Link>
-                <button type="button" className="button-ghost" onClick={() => setBought(null)}>
-                  Book more
-                </button>
-                <Link to="/my-trip">My trip</Link>
-              </div>
+          <aside className="card facts">
+            <dl>
+              <dt>When</dt>
+              <dd>{formatDateRange(event.startDate, event.endDate)}</dd>
+              <dt>Where</dt>
+              <dd>
+                {event.venue}, {event.city}
+              </dd>
+            </dl>
+            <div className="trip-buttons">
+              <Link to={`/events/${event.id}/stays`} className="button">
+                🏨 Where to stay
+              </Link>
+              <Link to={`/events/${event.id}/cars`} className="button button-ghost">
+                🚗 Rent a car
+              </Link>
             </div>
-          ) : (
-            <TicketPicker
-              key={event.id}
-              ticketTypes={event.ticketTypes}
-              onBought={handleBought}
-            />
-          )}
-        </aside>
+            <a href={mapUrl} target="_blank" rel="noreferrer" className="map-link">
+              View venue on map ↗
+            </a>
+          </aside>
+          <aside className="card tickets-card">
+            <h2>Tickets</h2>
+            {bought && bought.eventId === event.id ? (
+              <div className="success" role="status">
+                <strong>You're going! 🎉</strong>
+                <p>
+                  {bought.quantity} × {bought.ticketType.name} · {formatKes(bought.total)}
+                </p>
+                <p className="small">Next, find a place to stay and a car for these dates.</p>
+                <div className="actions">
+                  <Link to={`/events/${event.id}/stays`} className="button">
+                    Find a place to stay →
+                  </Link>
+                  <Link to={`/events/${event.id}/cars`}>Rent a car</Link>
+                  <button type="button" className="button-ghost" onClick={() => setBought(null)}>
+                    Book more
+                  </button>
+                </div>
+              </div>
+            ) : (
+              <TicketPicker
+                key={event.id}
+                ticketTypes={event.ticketTypes}
+                onBought={handleBought}
+              />
+            )}
+          </aside>
         </div>
       </div>
     </article>

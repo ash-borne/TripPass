@@ -7,6 +7,7 @@ import {
   Role,
 } from '../src/generated/prisma/client';
 import { accommodations } from './accommodations';
+import { vehicles } from './vehicles';
 
 // Prisma 7 needs a driver adapter to connect
 const adapter = new PrismaPg({ connectionString: process.env.DATABASE_URL });
@@ -206,8 +207,18 @@ async function main() {
     }
   }
 
+  // Rental cars: matched on name and city
+  for (const vehicle of vehicles) {
+    const exists = await prisma.vehicle.findFirst({
+      where: { name: vehicle.name, city: vehicle.city },
+    });
+    if (!exists) {
+      await prisma.vehicle.create({ data: vehicle });
+    }
+  }
+
   console.log(
-    `Seeded 2 users and ${events.length} events with ticket types and ${accommodations.length} places to stay`,
+    `Seeded 2 users and ${events.length} events with ticket types and ${accommodations.length} places to stay and ${vehicles.length} cars`,
   );
 }
 

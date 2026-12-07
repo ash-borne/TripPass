@@ -13,6 +13,7 @@ export default function MyTripPage() {
   const { authFetch } = useAuth();
   const [orders, setOrders] = useState(null);
   const [stays, setStays] = useState(null);
+  const [rentals, setRentals] = useState(null);
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(null); // e.g. "order-3" while cancelling
   // Today as YYYY-MM-DD, read once when the page opens
@@ -20,10 +21,15 @@ export default function MyTripPage() {
 
   const load = useCallback(
     () =>
-      Promise.all([authFetch('/orders/mine'), authFetch('/stay-bookings/mine')])
-        .then(([o, s]) => {
+      Promise.all([
+        authFetch('/orders/mine'),
+        authFetch('/stay-bookings/mine'),
+        authFetch('/rentals/mine'),
+      ])
+        .then(([o, s, r]) => {
           setOrders(o);
           setStays(s);
+          setRentals(r);
         })
         .catch((err) => setError(err.message)),
     [authFetch],
@@ -38,8 +44,8 @@ export default function MyTripPage() {
     setBusy(`${kind}-${item.id}`);
     setError('');
     try {
-      const path = kind === 'order' ? `/orders/${item.id}/cancel` : `/stay-bookings/${item.id}/cancel`;
-      await authFetch(path, { method: 'PATCH' });
+      const base = { order: '/orders', stay: '/stay-bookings', rental: '/rentals' }[kind];
+      await authFetch(`${base}/${item.id}/cancel`, { method: 'PATCH' });
       await load();
     } catch (err) {
       setError(err.message);
@@ -49,7 +55,7 @@ export default function MyTripPage() {
   }
 
   const loading = !orders && !error;
-  const nothing = orders?.length === 0 && stays?.length === 0;
+  const nothing = orders?.length === 0 && stays?.length === 0 && rentals?.length === 0;
 
   return (
     <>
@@ -162,6 +168,50 @@ export default function MyTripPage() {
                         }
                       >
                         {busy === `stay-${stay.id}` ? 'Cancelling…' : 'Cancel'}
+                      </button>
+                    )}
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      )}
+
+      {rentals?.length > 0 && (
+        <section>
+          <h2 className="section-title">🚗 Cars</h2>
+          <ul className="order-list">
+            {rentals.map((rental) => {
+              const cancelled = rental.status === 'CANCELLED';
+              const canCancel = !cancelled && rental.startDate.slice(0, 10) > today;
+              return (
+                <li key={rental.id} className={`card order${cancelled ? ' cancelled' : ''}`}>
+                  <div>
+                    <span className="order-title">{rental.vehicle.name}</span>
+                    <p className="muted small">
+                      Pick up in {rental.vehicle.city} · for{' '}
+                      <Link to={`/events/${rental.event.id}`}>{rental.event.title}</Link>
+                    </p>
+                    <p>
+                      {formatDate(rental.startDate)} → {formatDate(rental.endDate)} · {rental.days}{' '}
+                      day{rental.days === 1 ? '' : 's'} ·{' '}
+                      <strong>{formatKes(rental.total)}</strong>
+                    </p>
+                    <p className="muted small">
+                      Rental #{rental.id} · {rental.withDriver ? 'with a driver' : 'self-drive'}
+                    </p>
+                  </div>
+                  <div className="order-actions">
+                    <StatusPill status={rental.status} />
+                    {canCancel && (
+                      <button
+                        type="button"
+                        className="button-ghost"
+                        disabled={busy === `rental-${rental.id}`}
+                        onClick={() => cancel('rental', rental, `Cancel your ${rental.vehicle.name}?`)}
+                      >
+                        {busy === `rental-${rental.id}` ? 'Cancelling…' : 'Cancel'}
                       </button>
                     )}
                   </div>

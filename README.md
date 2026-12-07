@@ -7,7 +7,7 @@ on one **My trip** page.
 PLP "1 Million Devs for Africa" Full Stack capstone (Week 6), built solo.
 See [docs/PLAN.md](docs/PLAN.md) for scope and the data model.
 
-> Status: work in progress. Done so far: auth, event catalog and search, ticket booking (stock limits, cancel, My tickets), saved events (synced to the account, guest list merged on login), ranked stay recommendations and room booking (advanced feature), My trip.
+> Status: work in progress. Done so far: auth, event catalog and search, ticket booking (stock limits, cancel, My tickets), saved events (synced to the account, guest list merged on login), ranked stay recommendations and room booking (advanced feature), car rentals (optional driver, 10% off 7+ days, no double booking), My trip.
 
 ## Tech stack
 

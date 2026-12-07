@@ -110,8 +110,8 @@ export default function StaysPage() {
           <Link to="/my-trip" className="button">
             View my trip
           </Link>
-          <Link to={`/events/${id}`} className="button button-ghost">
-            Back to the event
+          <Link to={`/events/${id}/cars`} className="button button-ghost">
+            Rent a car →
           </Link>
         </div>
       </div>

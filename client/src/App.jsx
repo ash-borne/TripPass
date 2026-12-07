@@ -8,6 +8,7 @@ import EventDetailPage from './pages/EventDetailPage.jsx';
 import HomePage from './pages/HomePage.jsx';
 import MyTripPage from './pages/MyTripPage.jsx';
 import NotFoundPage from './pages/NotFoundPage.jsx';
+import RentCarPage from './pages/RentCarPage.jsx';
 import SavedPage from './pages/SavedPage.jsx';
 import StaysPage from './pages/StaysPage.jsx';
 
@@ -22,6 +23,7 @@ export default function App() {
             <Route path="/" element={<HomePage />} />
             <Route path="/events/:id" element={<EventDetailPage />} />
             <Route path="/events/:id/stays" element={<StaysPage />} />
+            <Route path="/events/:id/cars" element={<RentCarPage />} />
             <Route path="/saved" element={<SavedPage />} />
             <Route
               path="/my-trip"

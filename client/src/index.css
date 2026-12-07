@@ -804,6 +804,53 @@ a:focus-visible {
   color: #7a4a00;
 }
 
+/* ---------- Car rentals ---------- */
+
+.trip-buttons {
+  display: grid;
+  gap: 8px;
+}
+
+.trip-buttons .button {
+  text-align: center;
+}
+
+.toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  align-self: end;
+  padding-bottom: 10px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.toggle input {
+  width: 18px;
+  height: 18px;
+}
+
+.price-lines {
+  list-style: none;
+  padding: 0;
+  margin: 10px 0 0;
+  max-width: 320px;
+}
+
+.price-lines li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.discount {
+  color: #166534;
+}
+
+.stay-card.unavailable {
+  opacity: 0.6;
+}
+
 /* ---------- Small screens ---------- */
 
 @media (max-width: 860px) {
@@ -818,6 +865,16 @@ a:focus-visible {
   }
   .stay-filters {
     grid-template-columns: 1fr 1fr 1fr;
+  }
+  /* Let date boxes shrink to fit their column */
+  .stay-filters > *,
+  .stay-filters input,
+  .stay-filters select {
+    min-width: 0;
+  }
+  .stay-filters input,
+  .stay-filters select {
+    width: 100%;
   }
   .segmented {
     grid-column: 1 / -1;
@@ -841,6 +898,9 @@ a:focus-visible {
 @media (max-width: 640px) {
   .menu-button {
     display: block;
+  }
+  .stay-filters {
+    grid-template-columns: 1fr 1fr;
   }
   .nav-links {
     display: none;

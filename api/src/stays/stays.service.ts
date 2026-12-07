@@ -9,12 +9,12 @@ import { Prisma } from '../generated/prisma/client';
 import type { AuthUser } from '../auth/auth-user.interface';
 import { toDay } from '../common/dates';
 import { lineTotal } from '../common/pricing';
+import { checkTripDates, defaultTripDates } from '../common/trip-dates';
 import { PrismaService } from '../prisma/prisma.service';
 import { TRANSACTION_CONFLICT, isPrismaError } from '../prisma/prisma-errors';
 import { CreateStayBookingDto } from './dto/create-stay-booking.dto';
 import { RecommendQueryDto } from './dto/recommend-query.dto';
 import { MAX_DISTANCE_KM, boundingBox, distanceKm, rankStays } from './ranking';
-import { checkStayDates, defaultStayDates } from './stay-dates';
 
 // Bookings that hold a room. Cancelled ones free it again.
 const ACTIVE = { in: ['PENDING', 'CONFIRMED'] as ('PENDING' | 'CONFIRMED')[] };
@@ -53,8 +53,8 @@ export class StaysService {
     if (!event) {
       throw new NotFoundException(`Event ${eventId} not found`);
     }
-    const defaults = defaultStayDates(event);
-    const { checkIn, checkOut, nights } = checkStayDates(
+    const defaults = defaultTripDates(event);
+    const { checkIn, checkOut, nights } = checkTripDates(
       event,
       query.checkIn ?? defaults.checkIn,
       query.checkOut ?? defaults.checkOut,
@@ -126,7 +126,7 @@ export class StaysService {
     if (!room) throw new NotFoundException(`Room ${dto.roomId} not found`);
     if (!event) throw new NotFoundException(`Event ${dto.eventId} not found`);
 
-    const { checkIn, checkOut, nights } = checkStayDates(
+    const { checkIn, checkOut, nights } = checkTripDates(
       event,
       dto.checkIn,
       dto.checkOut,

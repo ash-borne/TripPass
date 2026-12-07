@@ -5,6 +5,7 @@ import { AuthModule } from './auth/auth.module';
 import { EventsModule } from './events/events.module';
 import { OrdersModule } from './orders/orders.module';
 import { PrismaModule } from './prisma/prisma.module';
+import { RentalsModule } from './rentals/rentals.module';
 import { SavedEventsModule } from './saved-events/saved-events.module';
 import { StaysModule } from './stays/stays.module';
 import { TicketTypesModule } from './ticket-types/ticket-types.module';
@@ -19,6 +20,7 @@ import { TicketTypesModule } from './ticket-types/ticket-types.module';
     OrdersModule,
     SavedEventsModule,
     StaysModule,
+    RentalsModule,
   ],
   controllers: [AppController],
 })
