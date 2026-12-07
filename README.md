@@ -10,6 +10,11 @@ See [docs/PLAN.md](docs/PLAN.md) for scope and the data model.
 **Live demo:** https://trippass-eight.vercel.app (API: https://trippass-api.onrender.com, free plan, so the
 first request after a quiet spell can take about a minute) · how it is hosted: [DEPLOYMENT.md](DEPLOYMENT.md) · who did what and AI use: [CONTRIBUTIONS.md](CONTRIBUTIONS.md)
 
+## UN Sustainable Development Goals
+
+- **SDG 8, Decent work and economic growth:** brings visitors to events and books local hotels and car hire, supporting tourism jobs.
+- **SDG 11, Sustainable cities and communities:** ranks stays by distance to the venue, so visitors stay close and travel less.
+
 ## Features
 
 - Register and log in (JWT), with customer and admin roles
