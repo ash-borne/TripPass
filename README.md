@@ -12,6 +12,18 @@ first request after a quiet spell can take about a minute) · how it is hosted: 
 
 > Status: work in progress. Done so far: auth, event catalog and search, ticket booking (stock limits, cancel, My tickets), saved events (synced to the account, guest list merged on login), ranked stay recommendations and room booking (advanced feature), car rentals (optional driver, 10% off 7+ days, no double booking), My trip, and an admin page (summary numbers, approve or cancel stays and cars, all ticket orders, create/edit/delete events and their ticket types).
 
+## Screenshots
+
+| Events and search | Ranked stays near the venue |
+| --- | --- |
+| ![Events](docs/screenshots/events.jpg) | ![Stays](docs/screenshots/stays.jpg) |
+| **Rent a car** | **My trip** |
+| ![Cars](docs/screenshots/cars.jpg) | ![My trip](docs/screenshots/my-trip.jpg) |
+
+**Admin:** approve stays and cars, see sales.
+
+![Admin](docs/screenshots/admin.jpg)
+
 ## Tech stack
 
 - **API:** NestJS 11, Prisma 7 (`@prisma/adapter-pg`), PostgreSQL, JWT auth with roles
