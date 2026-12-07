@@ -28,6 +28,7 @@ model User {
 
   ticketOrders TicketOrder[]
   savedEvents  SavedEvent[]
+  stayBookings StayBooking[]
 }
 
 enum EventCategory {
@@ -57,6 +58,7 @@ model Event {
   ticketTypes  TicketType[]
   ticketOrders TicketOrder[]
   savedBy      SavedEvent[]
+  stayBookings StayBooking[]
 
   @@index([city])
   @@index([startDate])
@@ -129,4 +131,83 @@ model SavedEvent {
   // The pair is the primary key, so the same event cannot be saved twice
   @@id([userId, eventId])
   @@index([eventId])
+}
+
+// ---------- Places to stay ----------
+
+enum AccommodationType {
+  HOTEL
+  GUESTHOUSE
+  APARTMENT
+}
+
+model Accommodation {
+  id          Int               @id @default(autoincrement())
+  name        String
+  type        AccommodationType
+  description String
+  city        String
+  address     String
+  // Used to work out the distance to an event's venue
+  latitude    Float
+  longitude   Float
+  // Guest rating out of 5
+  rating      Float
+  imageUrl    String?
+  createdAt   DateTime          @default(now())
+
+  rooms Room[]
+
+  @@index([latitude, longitude])
+}
+
+model Room {
+  id            Int    @id @default(autoincrement())
+  name          String
+  capacity      Int
+  // Whole KES per night
+  pricePerNight Int
+
+  accommodationId Int
+  accommodation   Accommodation @relation(fields: [accommodationId], references: [id], onDelete: Cascade)
+
+  stayBookings StayBooking[]
+
+  @@unique([accommodationId, name])
+}
+
+// PENDING until an admin approves; a cancelled booking frees the room again
+enum BookingStatus {
+  PENDING
+  CONFIRMED
+  CANCELLED
+}
+
+model StayBooking {
+  id        Int           @id @default(autoincrement())
+  // Dates only (midnight UTC). checkOut is the morning the guest leaves.
+  checkIn   DateTime
+  checkOut  DateTime
+  guests    Int
+  nights    Int
+  total     Int
+  status    BookingStatus @default(PENDING)
+  createdAt DateTime      @default(now())
+  updatedAt DateTime      @updatedAt
+
+  userId Int
+  user   User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  // Restrict: a room with bookings cannot be deleted
+  roomId Int
+  room   Room @relation(fields: [roomId], references: [id], onDelete: Restrict)
+
+  // The event the stay is for, so My trip can group it
+  eventId Int
+  event   Event @relation(fields: [eventId], references: [id], onDelete: Restrict)
+
+  // Speeds up the clash check: bookings for one room by date
+  @@index([roomId, checkIn])
+  @@index([userId])
+  @@index([status])
 }

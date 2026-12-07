@@ -41,8 +41,8 @@ export default function Navbar() {
           </NavLink>
           {user ? (
             <>
-              <NavLink to="/my-tickets" onClick={close}>
-                My tickets
+              <NavLink to="/my-trip" onClick={close}>
+                My trip
               </NavLink>
               <span className="nav-user">Hi, {user.name.split(' ')[0]}</span>
               <button type="button" className="button-ghost" onClick={handleLogout}>

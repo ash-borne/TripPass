@@ -85,7 +85,10 @@ export default function EventDetailPage() {
               {event.venue}, {event.city}
             </dd>
           </dl>
-          <a href={mapUrl} target="_blank" rel="noreferrer">
+          <Link to={`/events/${event.id}/stays`} className="button full-width">
+            🏨 Where to stay
+          </Link>
+          <a href={mapUrl} target="_blank" rel="noreferrer" className="map-link">
             View venue on map ↗
           </a>
         </aside>
@@ -97,11 +100,16 @@ export default function EventDetailPage() {
               <p>
                 {bought.quantity} × {bought.ticketType.name} · {formatKes(bought.total)}
               </p>
-              <p className="small">Places to stay and car rental for these dates are coming next.</p>
-              <Link to="/my-tickets">View my tickets</Link>{' '}
-              <button type="button" className="button-ghost" onClick={() => setBought(null)}>
-                Book more
-              </button>
+              <p className="small">Next, find a place to stay near the venue for these dates.</p>
+              <div className="actions">
+                <Link to={`/events/${event.id}/stays`} className="button">
+                  Find a place to stay →
+                </Link>
+                <button type="button" className="button-ghost" onClick={() => setBought(null)}>
+                  Book more
+                </button>
+                <Link to="/my-trip">My trip</Link>
+              </div>
             </div>
           ) : (
             <TicketPicker

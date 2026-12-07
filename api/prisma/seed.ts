@@ -6,6 +6,7 @@ import {
   PrismaClient,
   Role,
 } from '../src/generated/prisma/client';
+import { accommodations } from './accommodations';
 
 // Prisma 7 needs a driver adapter to connect
 const adapter = new PrismaPg({ connectionString: process.env.DATABASE_URL });
@@ -184,7 +185,30 @@ async function main() {
       });
     }
   }
-  console.log(`Seeded 2 users and ${events.length} events with ticket types`);
+  // Places to stay: matched on name, created with their rooms if missing
+  for (const { rooms, ...place } of accommodations) {
+    const exists = await prisma.accommodation.findFirst({
+      where: { name: place.name },
+    });
+    if (!exists) {
+      await prisma.accommodation.create({
+        data: {
+          ...place,
+          rooms: {
+            create: rooms.map(([name, capacity, pricePerNight]) => ({
+              name,
+              capacity,
+              pricePerNight,
+            })),
+          },
+        },
+      });
+    }
+  }
+
+  console.log(
+    `Seeded 2 users and ${events.length} events with ticket types and ${accommodations.length} places to stay`,
+  );
 }
 
 main()

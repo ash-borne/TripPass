@@ -6,9 +6,10 @@ import { SavedEventsProvider } from './context/SavedEventsContext.jsx';
 import AuthPage from './pages/AuthPage.jsx';
 import EventDetailPage from './pages/EventDetailPage.jsx';
 import HomePage from './pages/HomePage.jsx';
-import MyTicketsPage from './pages/MyTicketsPage.jsx';
+import MyTripPage from './pages/MyTripPage.jsx';
 import NotFoundPage from './pages/NotFoundPage.jsx';
 import SavedPage from './pages/SavedPage.jsx';
+import StaysPage from './pages/StaysPage.jsx';
 
 export default function App() {
   return (
@@ -20,12 +21,13 @@ export default function App() {
           <Routes>
             <Route path="/" element={<HomePage />} />
             <Route path="/events/:id" element={<EventDetailPage />} />
+            <Route path="/events/:id/stays" element={<StaysPage />} />
             <Route path="/saved" element={<SavedPage />} />
             <Route
-              path="/my-tickets"
+              path="/my-trip"
               element={
                 <ProtectedRoute>
-                  <MyTicketsPage />
+                  <MyTripPage />
                 </ProtectedRoute>
               }
             />
