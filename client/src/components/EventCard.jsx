@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import SaveButton from './SaveButton.jsx';
 import { CATEGORY_LABELS, dateBadge, formatDateRange, formatKes } from '../utils/format.js';
 
 export default function EventCard({ event }) {
@@ -15,6 +16,7 @@ export default function EventCard({ event }) {
           {badge.month}
         </span>
         <span className="chip">{CATEGORY_LABELS[event.category]}</span>
+        <SaveButton event={event} />
       </div>
       <div className="event-body">
         <h3>{event.title}</h3>

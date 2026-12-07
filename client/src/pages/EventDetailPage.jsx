@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
+import SaveButton from '../components/SaveButton.jsx';
 import TicketPicker from '../components/TicketPicker.jsx';
 import { apiGet } from '../utils/api.js';
 import { CATEGORY_LABELS, formatDateRange, formatKes } from '../utils/format.js';
@@ -48,6 +49,11 @@ export default function EventDetailPage() {
   }
   if (!event) return <p className="muted">Loading…</p>;
 
+  // What a saved list needs to show this event as a card
+  const { ticketTypes, ...rest } = event;
+  const prices = ticketTypes.map((t) => t.price);
+  const summary = { ...rest, fromPrice: prices.length ? Math.min(...prices) : null };
+
   const mapUrl = `https://www.openstreetmap.org/?mlat=${event.latitude}&mlon=${event.longitude}#map=15/${event.latitude}/${event.longitude}`;
 
   return (
@@ -61,6 +67,7 @@ export default function EventDetailPage() {
       >
         <span className="chip">{CATEGORY_LABELS[event.category]}</span>
         <h1>{event.title}</h1>
+        <SaveButton event={summary} withLabel />
       </div>
 
       <div className="detail-layout">

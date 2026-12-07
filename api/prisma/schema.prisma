@@ -27,6 +27,7 @@ model User {
   updatedAt DateTime @updatedAt
 
   ticketOrders TicketOrder[]
+  savedEvents  SavedEvent[]
 }
 
 enum EventCategory {
@@ -55,6 +56,7 @@ model Event {
 
   ticketTypes  TicketType[]
   ticketOrders TicketOrder[]
+  savedBy      SavedEvent[]
 
   @@index([city])
   @@index([startDate])
@@ -110,5 +112,21 @@ model TicketOrder {
   event   Event @relation(fields: [eventId], references: [id], onDelete: Restrict)
 
   @@index([userId])
+  @@index([eventId])
+}
+
+// ---------- Saved events ----------
+
+// An event a user has saved to look at later. One row per user and event.
+model SavedEvent {
+  createdAt DateTime @default(now())
+
+  userId  Int
+  user    User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  eventId Int
+  event   Event @relation(fields: [eventId], references: [id], onDelete: Cascade)
+
+  // The pair is the primary key, so the same event cannot be saved twice
+  @@id([userId, eventId])
   @@index([eventId])
 }

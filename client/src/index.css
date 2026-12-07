@@ -590,6 +590,74 @@ a:focus-visible {
   color: var(--muted);
 }
 
+/* ---------- Saved events ---------- */
+
+.save-button {
+  position: absolute;
+  top: 10px;
+  left: 12px;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 92%);
+  color: var(--accent);
+  font-size: 1.25rem;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.save-button:hover:not(:disabled) {
+  background: #fff;
+  transform: scale(1.08);
+}
+
+.save-button.saved {
+  color: #e11d48;
+}
+
+/* On the event page: a labelled button in the banner */
+.save-button.with-label {
+  position: static;
+  width: auto;
+  border-radius: 999px;
+  padding: 8px 16px;
+  font-size: 1rem;
+  color: var(--text);
+  flex-shrink: 0;
+}
+
+.save-button.with-label span {
+  color: #e11d48;
+  font-size: 1.2rem;
+}
+
+.detail-banner {
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.count-badge {
+  background: var(--accent);
+  color: #fff;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 1px 7px;
+  margin-left: 6px;
+  vertical-align: 2px;
+}
+
+.notice {
+  background: #fff8eb;
+  color: #7a4a00;
+  padding: 10px 14px;
+  border-radius: 8px;
+}
+
 /* ---------- Small screens ---------- */
 
 @media (max-width: 860px) {

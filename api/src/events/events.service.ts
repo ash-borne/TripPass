@@ -9,6 +9,7 @@ import { toDay } from '../common/dates';
 import { PrismaService } from '../prisma/prisma.service';
 import { FOREIGN_KEY_VIOLATION, isPrismaError } from '../prisma/prisma-errors';
 import { CreateEventDto } from './dto/create-event.dto';
+import { ticketPrices, withFromPrice } from './event-summary';
 import { QueryEventsDto } from './dto/query-events.dto';
 import { UpdateEventDto } from './dto/update-event.dto';
 
@@ -39,23 +40,19 @@ export class EventsService {
       ];
     }
 
-    const [events, total] = await this.prisma.$transaction([
+    // Two plain reads run side by side. No transaction: starting one on the
+    // far-away hosted database could time out (error P2028) under load.
+    const [events, total] = await Promise.all([
       this.prisma.event.findMany({
         where,
         orderBy: { startDate: 'asc' },
         skip: (query.page - 1) * query.pageSize,
         take: query.pageSize,
-        include: { ticketTypes: { select: { price: true } } },
+        include: ticketPrices,
       }),
       this.prisma.event.count({ where }),
     ]);
-    // Replace the ticket list with the cheapest price, for "From KES ..." on cards
-    const items = events.map(({ ticketTypes, ...event }) => ({
-      ...event,
-      fromPrice: ticketTypes.length
-        ? Math.min(...ticketTypes.map((t) => t.price))
-        : null,
-    }));
+    const items = events.map(withFromPrice);
     return {
       items,
       total,

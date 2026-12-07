@@ -5,6 +5,7 @@ import { AuthModule } from './auth/auth.module';
 import { EventsModule } from './events/events.module';
 import { OrdersModule } from './orders/orders.module';
 import { PrismaModule } from './prisma/prisma.module';
+import { SavedEventsModule } from './saved-events/saved-events.module';
 import { TicketTypesModule } from './ticket-types/ticket-types.module';
 
 @Module({
@@ -15,6 +16,7 @@ import { TicketTypesModule } from './ticket-types/ticket-types.module';
     EventsModule,
     TicketTypesModule,
     OrdersModule,
+    SavedEventsModule,
   ],
   controllers: [AppController],
 })

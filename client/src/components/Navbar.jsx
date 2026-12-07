@@ -1,9 +1,11 @@
 import { useState } from 'react';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext.jsx';
+import { useSavedEvents } from '../context/SavedEventsContext.jsx';
 
 export default function Navbar() {
   const { user, logout } = useAuth();
+  const { count } = useSavedEvents();
   const navigate = useNavigate();
   // On small screens the links fold into a menu button
   const [open, setOpen] = useState(false);
@@ -33,6 +35,9 @@ export default function Navbar() {
         <nav className={open ? 'nav-links open' : 'nav-links'}>
           <NavLink to="/" end onClick={close}>
             Events
+          </NavLink>
+          <NavLink to="/saved" onClick={close}>
+            Saved{count > 0 && <span className="count-badge">{count}</span>}
           </NavLink>
           {user ? (
             <>

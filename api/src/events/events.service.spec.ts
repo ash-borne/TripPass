@@ -16,10 +16,6 @@ function makePrisma() {
       update: jest.fn(),
       delete: jest.fn(),
     },
-    // $transaction([...]) just runs the queries it is given
-    $transaction: jest.fn((queries: Promise<unknown>[]) =>
-      Promise.all(queries),
-    ),
   };
 }
 
