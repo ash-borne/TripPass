@@ -123,15 +123,34 @@ function EventForm({ initial, onSave }) {
       </label>
       <label className="form-field wide">
         Description
-        <textarea rows={4} value={form.description} onChange={set('description')} required maxLength={2000} />
+        <textarea
+          rows={4}
+          value={form.description}
+          onChange={set('description')}
+          required
+          maxLength={2000}
+        />
       </label>
       {field('venue', 'Venue', { maxLength: 120 })}
       {field('city', 'City', { maxLength: 60 })}
-      {field('latitude', 'Latitude', { type: 'number', step: 'any', min: -90, max: 90 })}
-      {field('longitude', 'Longitude', { type: 'number', step: 'any', min: -180, max: 180 })}
+      {field('latitude', 'Latitude', {
+        type: 'number',
+        step: 'any',
+        min: -90,
+        max: 90,
+      })}
+      {field('longitude', 'Longitude', {
+        type: 'number',
+        step: 'any',
+        min: -180,
+        max: 180,
+      })}
       {field('startDate', 'Starts', { type: 'date' })}
       {field('endDate', 'Ends', { type: 'date', min: form.startDate })}
-      {field('imageUrl', 'Image URL (optional)', { type: 'url', required: false })}
+      {field('imageUrl', 'Image URL (optional)', {
+        type: 'url',
+        required: false,
+      })}
       <div className="wide form-actions">
         {error && (
           <p className="alert" role="alert">

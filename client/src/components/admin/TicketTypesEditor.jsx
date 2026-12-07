@@ -27,7 +27,9 @@ export default function TicketTypesEditor({ eventId, ticketTypes, onChange }) {
           {error}
         </p>
       )}
-      {ticketTypes.length === 0 && <p className="muted small">No tickets yet, so nobody can book this event.</p>}
+      {ticketTypes.length === 0 && (
+        <p className="muted small">No tickets yet, so nobody can book this event.</p>
+      )}
       <div className="ticket-rows">
         {ticketTypes.map((t) => (
           <TicketRow key={`${t.id}-${t.price}-${t.quantity}`} ticket={t} run={run} />
@@ -55,14 +57,22 @@ function TicketRow({ ticket, run }) {
       </label>
       <label className="form-field">
         Quantity
-        <input type="number" min={1} value={quantity} onChange={(e) => setQuantity(e.target.value)} />
+        <input
+          type="number"
+          min={1}
+          value={quantity}
+          onChange={(e) => setQuantity(e.target.value)}
+        />
       </label>
       <div className="row-actions">
         <button
           type="button"
           disabled={!changed}
           onClick={() =>
-            run(`/ticket-types/${ticket.id}`, 'PATCH', { price: Number(price), quantity: Number(quantity) })
+            run(`/ticket-types/${ticket.id}`, 'PATCH', {
+              price: Number(price),
+              quantity: Number(quantity),
+            })
           }
         >
           Save
@@ -105,15 +115,33 @@ function NewTicketRow({ eventId, run }) {
     <form className="ticket-row new-ticket" onSubmit={add}>
       <label className="form-field">
         New ticket
-        <input placeholder="e.g. Early bird" value={name} onChange={(e) => setName(e.target.value)} required maxLength={40} />
+        <input
+          placeholder="e.g. Early bird"
+          value={name}
+          onChange={(e) => setName(e.target.value)}
+          required
+          maxLength={40}
+        />
       </label>
       <label className="form-field">
         Price (KES)
-        <input type="number" min={0} value={price} onChange={(e) => setPrice(e.target.value)} required />
+        <input
+          type="number"
+          min={0}
+          value={price}
+          onChange={(e) => setPrice(e.target.value)}
+          required
+        />
       </label>
       <label className="form-field">
         Quantity
-        <input type="number" min={1} value={quantity} onChange={(e) => setQuantity(e.target.value)} required />
+        <input
+          type="number"
+          min={1}
+          value={quantity}
+          onChange={(e) => setQuantity(e.target.value)}
+          required
+        />
       </label>
       <div className="row-actions">
         <button type="submit">Add</button>

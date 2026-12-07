@@ -13,6 +13,16 @@ import { ticketPrices, withFromPrice } from './event-summary';
 import { QueryEventsDto } from './dto/query-events.dto';
 import { UpdateEventDto } from './dto/update-event.dto';
 
+// "2027-06-12" from a form -> a Date at midnight UTC, which Prisma accepts
+// (it rejects a date without a time)
+function withDates<T extends { startDate?: string; endDate?: string }>(dto: T) {
+  return {
+    ...dto,
+    startDate: dto.startDate ? toDay(dto.startDate) : undefined,
+    endDate: dto.endDate ? toDay(dto.endDate) : undefined,
+  };
+}
+
 @Injectable()
 export class EventsService {
   constructor(private readonly prisma: PrismaService) {}
@@ -90,7 +100,7 @@ export class EventsService {
 
   create(dto: CreateEventDto) {
     this.checkDates(dto.startDate, dto.endDate);
-    return this.prisma.event.create({ data: dto });
+    return this.prisma.event.create({ data: withDates(dto) });
   }
 
   async update(id: number, dto: UpdateEventDto) {
@@ -99,7 +109,7 @@ export class EventsService {
       dto.startDate ?? existing.startDate,
       dto.endDate ?? existing.endDate,
     );
-    return this.prisma.event.update({ where: { id }, data: dto });
+    return this.prisma.event.update({ where: { id }, data: withDates(dto) });
   }
 
   async remove(id: number) {

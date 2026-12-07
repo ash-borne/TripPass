@@ -20,7 +20,10 @@ export default function AdminPage() {
 
   // The numbers at the top; refreshed after any change below
   const loadSummary = useCallback(
-    () => authFetch('/admin/summary').then(setSummary).catch(() => setSummary(null)),
+    () =>
+      authFetch('/admin/summary')
+        .then(setSummary)
+        .catch(() => setSummary(null)),
     [authFetch],
   );
 
@@ -65,7 +68,11 @@ export default function AdminPage() {
             role="tab"
             aria-selected={tab === value}
             className={tab === value ? 'active' : ''}
-            onClick={() => setParams(value === 'requests' ? {} : { tab: value }, { replace: true })}
+            onClick={() =>
+              setParams(value === 'requests' ? {} : { tab: value }, {
+                replace: true,
+              })
+            }
           >
             {label}
           </button>

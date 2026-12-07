@@ -6,7 +6,10 @@ function makePrisma(sums: { tickets?: number | null } = {}) {
     event: { count: jest.fn().mockResolvedValue(8) },
     ticketOrder: {
       aggregate: jest.fn().mockResolvedValue({
-        _sum: { quantity: 5, total: sums.tickets === undefined ? 12000 : sums.tickets },
+        _sum: {
+          quantity: 5,
+          total: sums.tickets === undefined ? 12000 : sums.tickets,
+        },
       }),
     },
     stayBooking: {

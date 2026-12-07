@@ -75,4 +75,24 @@ describe('EventsService', () => {
     ).toThrow(BadRequestException);
     expect(prisma.event.create).not.toHaveBeenCalled();
   });
+
+  it('saves form dates ("2027-06-12") as Dates, which Prisma needs', async () => {
+    await service.create({
+      title: 'Gig',
+      description: 'x',
+      category: 'MUSIC',
+      city: 'Nairobi',
+      venue: 'KICC',
+      latitude: -1.28,
+      longitude: 36.82,
+      startDate: '2027-06-12',
+      endDate: '2027-06-13',
+    });
+    expect(prisma.event.create).toHaveBeenCalledWith({
+      data: expect.objectContaining({
+        startDate: new Date('2027-06-12T00:00:00Z'),
+        endDate: new Date('2027-06-13T00:00:00Z'),
+      }) as unknown,
+    });
+  });
 });

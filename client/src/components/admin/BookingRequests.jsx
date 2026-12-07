@@ -97,7 +97,10 @@ export default function BookingRequests({ onChange }) {
 
       <ul className="order-list">
         {rows?.map((row) => (
-          <li key={row.key} className={`card order${row.status === 'CANCELLED' ? ' cancelled' : ''}`}>
+          <li
+            key={row.key}
+            className={`card order${row.status === 'CANCELLED' ? ' cancelled' : ''}`}
+          >
             <div>
               <span className="order-title">
                 {row.kind === 'stay' ? '🏨' : '🚗'} {row.what}
@@ -115,7 +118,11 @@ export default function BookingRequests({ onChange }) {
               <StatusPill status={row.status} />
               <div className="actions">
                 {row.status === 'PENDING' && (
-                  <button type="button" disabled={busy === row.key} onClick={() => act(row, 'approve')}>
+                  <button
+                    type="button"
+                    disabled={busy === row.key}
+                    onClick={() => act(row, 'approve')}
+                  >
                     Approve
                   </button>
                 )}
