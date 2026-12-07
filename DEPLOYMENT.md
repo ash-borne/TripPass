@@ -2,8 +2,8 @@
 
 | Part | Host | Address |
 | --- | --- | --- |
-| Client (React + Vite) | Vercel | _add after deploying_ |
-| API (NestJS) | Render (free web service) | _add after deploying_ |
+| Client (React + Vite) | Vercel | https://trippass-eight.vercel.app |
+| API (NestJS) | Render (free web service) | https://trippass-api.onrender.com |
 | Database (PostgreSQL) | Prisma Postgres, eu-central-1 | private |
 
 The API and the database are both in Frankfurt, so database calls stay fast.
@@ -48,7 +48,7 @@ The free plan sleeps after 15 minutes without visitors; the first request then t
 ## 4. Connect them
 
 Render → trippass-api → **Environment** → set `CLIENT_URL` to the Vercel address
-(for example `https://trippass.vercel.app`, no `/` at the end) → save. Render redeploys.
+(here `https://trippass-eight.vercel.app`, no `/` at the end) → save. Render redeploys.
 Without this the browser blocks the API calls (CORS).
 
 ## 5. Check the live site
@@ -58,6 +58,12 @@ Without this the browser blocks the API calls (CORS).
 - [ ] Buy a ticket, book a stay, rent a car; all show in **My trip**
 - [ ] Log in as the admin: approve the stay and the car on **/admin**
 - [ ] Refresh on `/events/2` (no 404)
+
+## Problems we hit
+
+- **`npm ci` failed on Render:** `api/package-lock.json` was in `.gitignore`. The lock file must be committed.
+- **API exited at start-up:** the `DATABASE_URL` pasted into Render had extra characters. Paste only the
+  `postgres://…` value: no quotes, no `DATABASE_URL=`.
 
 ## Updating
 

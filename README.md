@@ -7,7 +7,8 @@ on one **My trip** page.
 PLP "1 Million Devs for Africa" Full Stack capstone (Week 6), built solo.
 See [docs/PLAN.md](docs/PLAN.md) for scope and the data model.
 
-**Live demo:** _client and API links added after deploying_ · how it is hosted: [DEPLOYMENT.md](DEPLOYMENT.md)
+**Live demo:** https://trippass-eight.vercel.app (API: https://trippass-api.onrender.com, free plan, so the
+first request after a quiet spell can take about a minute) · how it is hosted: [DEPLOYMENT.md](DEPLOYMENT.md)
 
 > Status: work in progress. Done so far: auth, event catalog and search, ticket booking (stock limits, cancel, My tickets), saved events (synced to the account, guest list merged on login), ranked stay recommendations and room booking (advanced feature), car rentals (optional driver, 10% off 7+ days, no double booking), My trip, and an admin page (summary numbers, approve or cancel stays and cars, all ticket orders, create/edit/delete events and their ticket types).
 
