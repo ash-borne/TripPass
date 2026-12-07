@@ -1,0 +1,19 @@
+import { ValidationPipe } from '@nestjs/common';
+import { NestFactory } from '@nestjs/core';
+import { AppModule } from './app.module';
+
+async function bootstrap() {
+  const app = await NestFactory.create(AppModule);
+
+  // Validate every request body against its DTO and drop unknown properties.
+  // transform: true turns query strings like "?page=2" into numbers.
+  app.useGlobalPipes(new ValidationPipe({ whitelist: true, transform: true }));
+
+  // Only the deployed client may call the API from a browser.
+  // CLIENT_URL can list several origins separated by commas.
+  const origins = process.env.CLIENT_URL?.split(',').map((o) => o.trim());
+  app.enableCors({ origin: origins?.length ? origins : true });
+
+  await app.listen(process.env.PORT ?? 3000);
+}
+void bootstrap();

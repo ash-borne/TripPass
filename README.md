@@ -1,0 +1,45 @@
+# TripPass
+
+Book a ticket for an event, get ranked suggestions for where to stay near the
+venue on the event dates, and rent a car for the same days. Everything shows up
+on one **My trip** page.
+
+PLP "1 Million Devs for Africa" Full Stack capstone (Week 6), built solo.
+See [docs/PLAN.md](docs/PLAN.md) for scope and the data model.
+
+> Status: work in progress. Done so far: auth, event catalog and search, ticket booking (stock limits, cancel, My tickets).
+
+## Tech stack
+
+- **API:** NestJS 11, Prisma 7 (`@prisma/adapter-pg`), PostgreSQL, JWT auth with roles
+- **Client:** React 19, Vite, react-router-dom
+- **Tests:** Jest (unit, Prisma mocked) and Supertest (e2e)
+
+## Run locally
+
+```bash
+# API
+cd api
+cp .env.example .env          # then fill in DATABASE_URL and JWT_SECRET
+npm install
+npx prisma migrate dev
+npx prisma db seed
+npm run start:dev             # http://localhost:3000
+
+# Client (second terminal)
+cd client
+cp .env.example .env
+npm install
+npm run dev                   # http://localhost:5173
+```
+
+Seeded accounts: `admin@trippass.test` and `customer@trippass.test`, using the
+password set in `SEED_USER_PASSWORD`.
+
+## Tests
+
+```bash
+cd api
+npm test           # unit tests
+npm run test:e2e   # e2e tests (no database needed)
+```

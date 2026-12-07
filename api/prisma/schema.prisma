@@ -1,0 +1,114 @@
+// TripPass data model.
+// The connection URL lives in prisma.config.ts (Prisma 7), read from DATABASE_URL.
+
+generator client {
+  provider     = "prisma-client"
+  output       = "../src/generated/prisma"
+  moduleFormat = "cjs"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Role {
+  CUSTOMER
+  ADMIN
+}
+
+model User {
+  id        Int      @id @default(autoincrement())
+  email     String   @unique
+  name      String
+  // bcrypt hash, never the plain password
+  password  String
+  role      Role     @default(CUSTOMER)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  ticketOrders TicketOrder[]
+}
+
+enum EventCategory {
+  MUSIC
+  SPORTS
+  CONFERENCE
+  FESTIVAL
+  ARTS
+}
+
+model Event {
+  id          Int           @id @default(autoincrement())
+  title       String
+  description String
+  category    EventCategory
+  city        String
+  venue       String
+  // Venue location, used to rank nearby places to stay
+  latitude    Float
+  longitude   Float
+  startDate   DateTime
+  endDate     DateTime
+  imageUrl    String?
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+
+  ticketTypes  TicketType[]
+  ticketOrders TicketOrder[]
+
+  @@index([city])
+  @@index([startDate])
+}
+
+// ---------- Tickets ----------
+
+// A kind of ticket for one event, e.g. Regular or VIP
+model TicketType {
+  id          Int     @id @default(autoincrement())
+  name        String
+  description String?
+  // Whole KES
+  price       Int
+  // How many exist in total, and how many are taken.
+  // sold never goes above quantity (checked when an order is placed).
+  quantity    Int
+  sold        Int     @default(0)
+
+  // Deleting an event deletes its ticket types, unless orders still use them
+  eventId Int
+  event   Event @relation(fields: [eventId], references: [id], onDelete: Cascade)
+
+  orders TicketOrder[]
+
+  @@unique([eventId, name])
+}
+
+enum OrderStatus {
+  CONFIRMED
+  CANCELLED
+}
+
+model TicketOrder {
+  id        Int         @id @default(autoincrement())
+  quantity  Int
+  // Price at the time of buying, so later price changes do not alter old orders
+  unitPrice Int
+  total     Int
+  status    OrderStatus @default(CONFIRMED)
+  createdAt DateTime    @default(now())
+  updatedAt DateTime    @updatedAt
+
+  userId Int
+  user   User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  // Restrict: ticket types and events with orders cannot be deleted
+  ticketTypeId Int
+  ticketType   TicketType @relation(fields: [ticketTypeId], references: [id], onDelete: Restrict)
+
+  // Stored as well, so a trip's orders can be found by event directly
+  eventId Int
+  event   Event @relation(fields: [eventId], references: [id], onDelete: Restrict)
+
+  @@index([userId])
+  @@index([eventId])
+}
