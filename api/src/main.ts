@@ -1,9 +1,14 @@
 import { ValidationPipe } from '@nestjs/common';
 import { NestFactory } from '@nestjs/core';
+import { NestExpressApplication } from '@nestjs/platform-express';
 import { AppModule } from './app.module';
 
 async function bootstrap() {
-  const app = await NestFactory.create(AppModule);
+  const app = await NestFactory.create<NestExpressApplication>(AppModule);
+
+  // On Render every request arrives through one proxy. Trusting it makes
+  // req.ip the visitor's address, so the login rate limit is per person.
+  app.set('trust proxy', 1);
 
   // Validate every request body against its DTO and drop unknown properties.
   // transform: true turns query strings like "?page=2" into numbers.

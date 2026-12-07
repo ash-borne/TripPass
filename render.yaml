@@ -1,0 +1,22 @@
+# Render Blueprint for the TripPass API (see DEPLOYMENT.md).
+# Secrets marked "sync: false" are typed into the Render dashboard, never committed.
+services:
+  - type: web
+    name: trippass-api
+    runtime: node
+    plan: free
+    region: frankfurt # same area as the database (eu-central-1)
+    rootDir: api
+    buildCommand: npm run render:build
+    # Applies any new migrations, then starts the API
+    startCommand: npm run render:start
+    healthCheckPath: /
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+      - key: DATABASE_URL
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: CLIENT_URL
+        sync: false
